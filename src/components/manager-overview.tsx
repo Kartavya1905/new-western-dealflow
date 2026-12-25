@@ -7,8 +7,8 @@ import type { Deal } from "@/lib/data";
 import { days, formatDay, money } from "@/lib/format";
 import { DealRow, Stat, Stats } from "./deal-bits";
 
-const th = "px-1.5 py-2 text-right text-xs font-semibold text-muted first:pl-3 first:text-left last:pr-3 sm:px-3 sm:first:pl-4 sm:last:pr-4";
-const td = "px-1.5 py-2.5 text-right first:pl-3 first:text-left last:pr-3 sm:px-3 sm:first:pl-4 sm:last:pr-4";
+const th = "px-1 py-2 text-right text-xs font-semibold text-muted first:pl-3 first:text-left last:pr-3 sm:px-3 sm:first:pl-4 sm:last:pr-4";
+const td = "px-1 py-2.5 text-right first:pl-3 first:text-left last:pr-3 sm:px-3 sm:first:pl-4 sm:last:pr-4";
 
 /** A count that links to the deals behind it, so a number always leads to names. */
 function Count({ n, href, label }: { n: number; href: string; label: string }) {
@@ -60,7 +60,7 @@ export function ManagerOverview({ deals, now }: { deals: Deal[]; now: Date }) {
       <section aria-labelledby="by-stage">
         <h2 id="by-stage" className="mb-2 text-lg font-bold">Pipeline by stage</h2>
         <div className="panel">
-          <table className="w-full text-sm">
+          <table className="w-full text-[0.8125rem] sm:text-sm">
             <thead>
               <tr>
                 <th scope="col" className={th}>Stage</th>
@@ -95,7 +95,7 @@ export function ManagerOverview({ deals, now }: { deals: Deal[]; now: Date }) {
       <section aria-labelledby="by-agent">
         <h2 id="by-agent" className="mb-2 text-lg font-bold">By agent</h2>
         <div className="panel">
-          <table className="w-full text-sm">
+          <table className="w-full text-[0.8125rem] sm:text-sm">
             <thead>
               <tr>
                 <th scope="col" className={th}>Agent</th>

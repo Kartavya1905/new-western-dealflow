@@ -21,6 +21,9 @@ for (const [user, name, path] of pages) {
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       if (width !== 768) await page.screenshot({ path: `shots/${user}-${name}-${width}.png`, fullPage: true });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `overflow at ${width}px`).toBe(0);
+      // The page margin can absorb a table that is slightly too wide, so check tables directly.
+      const wide = await page.locator("table").evaluateAll((all) => all.map((t) => t.scrollWidth - t.parentElement!.clientWidth).filter((n) => n > 0));
+      expect(wide, `tables wider than their box at ${width}px`).toEqual([]);
       if (width === 390 || width === 1280) {
         const { violations } = await new AxeBuilder({ page }).analyze();
         expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
