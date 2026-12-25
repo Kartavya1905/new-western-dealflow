@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel/
+supabase/.temp/
+supabase/.branches/
+test-results/
+playwright-report/
+.DS_Store
+*.log
+# local-only material: raw transcripts and private submission details
+private/
