@@ -318,10 +318,10 @@ begin
     raise exception 'INVALID_DUE_DATE' using errcode = 'P0001';
   end if;
 
-  v_summary := v_action || ' (due ' || to_char(p_due_on, 'YYYY-MM-DD') || ')';
+  v_summary := v_action || ' (due ' || to_char(p_due_on, 'Mon FMDD, YYYY') || ')';
   if v_deal.next_action is not null then
     v_summary := v_summary || '. Replaced: ' || v_deal.next_action || ' (was due '
-      || to_char(v_deal.next_action_due_at at time zone 'America/Chicago', 'YYYY-MM-DD') || ')';
+      || to_char(v_deal.next_action_due_at at time zone 'America/Chicago', 'Mon FMDD, YYYY') || ')';
   end if;
 
   update public.deals set
@@ -605,7 +605,7 @@ begin
 
   insert into public.deal_activities (deal_id, actor_id, activity_type, note, created_at)
   select id, owner_id, 'FOLLOW_UP_SCHEDULED',
-    next_action || ' (due ' || to_char(next_action_due_at at time zone 'America/Chicago', 'YYYY-MM-DD') || ')',
+    next_action || ' (due ' || to_char(next_action_due_at at time zone 'America/Chicago', 'Mon FMDD, YYYY') || ')',
     last_activity_at + interval '5 minutes'
   from public.deals where next_action is not null;
 

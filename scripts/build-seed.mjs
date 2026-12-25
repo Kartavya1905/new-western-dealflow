@@ -113,7 +113,7 @@ ${rows(events)}
 
   insert into public.deal_activities (deal_id, actor_id, activity_type, note, created_at)
   select id, owner_id, 'FOLLOW_UP_SCHEDULED',
-    next_action || ' (due ' || to_char(next_action_due_at at time zone 'America/Chicago', 'YYYY-MM-DD') || ')',
+    next_action || ' (due ' || to_char(next_action_due_at at time zone 'America/Chicago', 'Mon FMDD, YYYY') || ')',
     last_activity_at + interval '5 minutes'
   from public.deals where next_action is not null;
 

@@ -14,8 +14,11 @@ const optionalText = (max: number, label: string) =>
 
 const day = (message: string) => z.iso.date({ error: message });
 
+/** Any id Postgres accepts as a uuid. z.uuid() also checks version bits, which rejected valid seeded ids. */
+const dealId = z.guid();
+
 export const moveStageSchema = z.object({
-  dealId: z.uuid(),
+  dealId,
   expectedStage: z.enum(STAGES),
   newStage: z.enum(STAGES, { error: "Choose a stage." }),
   note: optionalText(1000, "The note"),
@@ -26,12 +29,12 @@ export const moveStageSchema = z.object({
 });
 
 export const addNoteSchema = z.object({
-  dealId: z.uuid(),
+  dealId,
   note: z.string().trim().min(1, "Write a note first.").max(1000, "The note must be 1000 characters or fewer."),
 });
 
 export const scheduleFollowUpSchema = z.object({
-  dealId: z.uuid(),
+  dealId,
   action: z
     .string()
     .trim()
@@ -41,7 +44,7 @@ export const scheduleFollowUpSchema = z.object({
 });
 
 export const completeFollowUpSchema = z.object({
-  dealId: z.uuid(),
+  dealId,
   expectedAction: z.string().min(1).max(200),
   note: optionalText(700, "The outcome"),
 });

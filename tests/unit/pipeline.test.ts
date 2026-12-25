@@ -52,6 +52,10 @@ describe("input validation", () => {
     expect(moveStageSchema.safeParse({ dealId, expectedStage: "LEAD", newStage: "WON" }).success).toBe(false);
     expect(addNoteSchema.safeParse({ dealId: "1 or 1=1", note: "x" }).success).toBe(false);
   });
+  it("accepts every id the database can hold, including seeded ones without version bits", () => {
+    const seeded = "e8f67c26-71b2-4077-ec10-78d786534d6a"; // real id of P001; z.uuid() rejects it
+    expect(addNoteSchema.safeParse({ dealId: seeded, note: "x" }).success).toBe(true);
+  });
   it("turns blank optional fields into null", () => {
     expect(moveStageSchema.parse({ dealId, expectedStage: "LEAD", newStage: "EVALUATION", note: " ", expectedCloseOn: "" }))
       .toMatchObject({ note: null, expectedCloseOn: null });

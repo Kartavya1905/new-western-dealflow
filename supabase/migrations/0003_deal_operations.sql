@@ -177,10 +177,10 @@ begin
     raise exception 'INVALID_DUE_DATE' using errcode = 'P0001';
   end if;
 
-  v_summary := v_action || ' (due ' || to_char(p_due_on, 'YYYY-MM-DD') || ')';
+  v_summary := v_action || ' (due ' || to_char(p_due_on, 'Mon FMDD, YYYY') || ')';
   if v_deal.next_action is not null then
     v_summary := v_summary || '. Replaced: ' || v_deal.next_action || ' (was due '
-      || to_char(v_deal.next_action_due_at at time zone 'America/Chicago', 'YYYY-MM-DD') || ')';
+      || to_char(v_deal.next_action_due_at at time zone 'America/Chicago', 'Mon FMDD, YYYY') || ')';
   end if;
 
   update public.deals set
