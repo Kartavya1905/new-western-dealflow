@@ -18,7 +18,7 @@ export default defineConfig({
   timeout: 20_000,
   fullyParallel: true,
   retries: 0,
-  reporter: [["list"]],
+  reporter: process.env.CI ? [["list"], ["github"]] : [["list"]],
   use: { baseURL: "http://localhost:3601", trace: process.env.CI ? "retain-on-failure" : "off" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], channel } }],
   webServer: {

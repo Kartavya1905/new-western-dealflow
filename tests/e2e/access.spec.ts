@@ -28,12 +28,18 @@ test.describe("manager", () => {
     await expect(page.locator("main form")).toHaveCount(0);
   });
   test("overview counts match the deals behind them", async ({ page }) => {
-    await page.goto("/");
-    const stages = page.getByRole("region", { name: "Pipeline by stage" });
-    const counts = await stages.locator("tbody tr td:nth-of-type(1)").allInnerTexts();
-    await page.goto("/pipeline");
-    const cards = await page.locator("section[aria-labelledby^=stage-]").evaluateAll((s) => s.map((x) => String(x.querySelectorAll("li").length)));
-    expect(cards).toEqual(counts);
+    // Retried as a whole: another test may move a deal between the two page loads.
+    await expect(async () => {
+      await page.goto("/");
+      const rows = page.getByRole("region", { name: "Pipeline by stage" }).locator("tbody tr");
+      await expect(rows).toHaveCount(5); // the page streams in, so wait for real content
+      const counts = await rows.locator("td:nth-of-type(1)").allInnerTexts();
+      await page.goto("/pipeline");
+      const columns = page.locator("section[aria-labelledby^=stage-]");
+      await expect(columns).toHaveCount(5);
+      const cards = await columns.evaluateAll((s) => s.map((x) => String(x.querySelectorAll("li").length)));
+      expect(cards).toEqual(counts);
+    }).toPass({ timeout: 15_000 });
   });
 });
 
