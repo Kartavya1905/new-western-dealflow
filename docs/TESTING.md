@@ -28,4 +28,25 @@ The database suite stubs Supabase's roles and `auth.uid()`. The browser suite us
 
 ## Hosted checks
 
-_To be completed after deployment._
+Done by hand on https://new-western-dealflow.vercel.app on 2026-12-25, in Chrome and the Claude desktop app's browser. The automated browser suite refuses to run against anything but the local stack.
+
+| Check | Result |
+| --- | --- |
+| `/api/health` reaches the database | Pass |
+| Signed-out visits to the overview, pipeline and a deal go to sign-in | Pass |
+| Security headers and HTTPS-only header present | Pass |
+| Table permissions: read only for signed-in users, none for signed-out | Pass, read from the database catalog |
+| Agent moves a deal from Evaluation to Closed, still there after a reload | Pass |
+| Agent completes an overdue follow-up and sets the next one | Pass |
+| HTML in a note is shown as text | Pass |
+| Past due date refused, typed text kept | Pass |
+| Agent opens another agent's deal by id | Refused |
+| Agent submits a form with another agent's deal id | Refused |
+| Same deal moved in two tabs | Second move refused |
+| Database afterwards | Only the 7 accepted changes, none of the refused ones |
+| Manager sees all 30 deals and has no edit controls on an agent's deal | Pass |
+| No sideways scrolling at 375 px: sign-in, overview, pipeline, deal | Pass, signed in as the manager |
+| Session cookie hidden from page scripts | Pass |
+| Vercel runtime logs | No warnings or errors |
+
+**Not checked on the live site:** the agent's Today page at phone width (covered locally), the cookie's Secure flag (set in code, not observed), and the nightly date refresh, which had not run yet.

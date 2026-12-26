@@ -33,7 +33,7 @@ Daniel does not need another place to store deals. He needs to know, before his 
 - **"Next step saved" never appeared.** The confirmation sat inside a section that closes after saving. Browser tests found it.
 - **The manager table overflowed at 320 px, twice.** The layout test found it. My fix passed on Windows, then the first CI run failed on Linux, where the font is slightly wider: the page margin had hidden a table that was still too wide. The test now measures the tables themselves.
 - **The Supabase CLI would not start.** Windows blocks the unsigned program on my machine. I left that protection on and wrote a small Compose file that runs the same services.
-- **Deployment:** _to be completed after the first deploy._
+- **Deployment:** nothing broke. The first build went live without a code change. The database scripts had already been run against a local copy of Supabase, and the local tests used the production build.
 
 ## Hosting and cost
 

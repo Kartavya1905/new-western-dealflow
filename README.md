@@ -2,7 +2,7 @@
 
 Shows a real estate agent which deals need action today, and shows their manager where the pipeline is stuck without a status meeting.
 
-**Live URL:** _not deployed yet_
+**Live URL:** https://new-western-dealflow.vercel.app (demo logins are sent privately)
 **Track:** 2, Agent Deal Pipeline
 **Video walkthrough:** _not recorded yet_
 

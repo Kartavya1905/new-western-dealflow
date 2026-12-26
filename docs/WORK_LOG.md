@@ -13,5 +13,5 @@ Times are America/New_York, taken from the system clock and Git history.
 | 17:10 | Server layer, agent and manager screens |
 | 17:17 | Browser tests. Found and fixed the id, hidden confirmation and overflow bugs |
 | 17:36 | Final local test runs, documentation |
-| | Deployment and hosted checks |
+| 19:38 | First deployment, then checks on the live site as an agent and as the manager |
 | | Walkthrough recording |
