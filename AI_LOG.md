@@ -35,7 +35,11 @@ Other mistakes caught by running things:
 
 ## What I did without AI
 
-_To be written by the candidate. Do not submit with this line still here._
+- **Choosing Track 2.**
+- **Setting up the accounts and demo users.** I created the Supabase project, added the three demo users and their password, and entered the API key in Vercel. Claude Code did the rest of the hosted setup in my browser.
+- **Reviewing the app and approving each public step:** publishing the repository, deploying the app and publishing the AI history.
+
+The system design was shared work: I did part of it myself and part with ChatGPT. The workflow and the other product decisions came out of brainstorming with ChatGPT. Claude Code wrote the code, the tests and the documentation drafts, and made the detailed implementation choices.
 
 ## Full history
 
