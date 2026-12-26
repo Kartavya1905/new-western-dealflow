@@ -46,6 +46,7 @@ Done by hand on https://new-western-dealflow.vercel.app on 2026-12-25, in Chrome
 | Database afterwards | Only the 7 accepted changes, none of the refused ones |
 | Manager sees all 30 deals and has no edit controls on an agent's deal | Pass |
 | No sideways scrolling at 375 px: sign-in, overview, pipeline, deal | Pass, signed in as the manager |
+| Changes still there after a new deployment | Pass |
 | Session cookie hidden from page scripts | Pass |
 | Vercel runtime logs | No warnings or errors |
 
