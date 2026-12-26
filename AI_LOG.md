@@ -39,5 +39,5 @@ _To be written by the candidate. Do not submit with this line still here._
 
 ## Full history
 
-- Claude Code: _export to be added_
+- Claude Code: [docs/AI_HISTORY.md](docs/AI_HISTORY.md), with private details removed as listed at the top of the file
 - ChatGPT: _share link to be added_
