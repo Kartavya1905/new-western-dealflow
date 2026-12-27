@@ -4,7 +4,7 @@ Shows a real estate agent which deals need action today, and shows their manager
 
 **Live URL:** https://new-western-dealflow.vercel.app (demo logins are sent privately)
 **Track:** 2, Agent Deal Pipeline
-**Video walkthrough:** https://youtu.be/w-0XKmUnGdE
+**Video walkthrough:** https://youtu.be/1Hpcn6H-i0I
 
 ![Daniel's Today page](docs/screenshots/agent-today.png)
 

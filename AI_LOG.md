@@ -6,7 +6,7 @@ DealFlow, Track 2: Agent Deal Pipeline
 
 - **ChatGPT (OpenAI):** explained the challenge, compared the three tracks, and planned the architecture, technology, database design, access control, business rules and security precautions. It wrote the first implementation brief for Claude Code and the brief for the video, reviewed the finished repository against the submission requirements, and generated the YouTube thumbnail.
 - **Claude Code (Claude Opus):** built the Next.js application, database schema and migrations, sign-in, Row Level Security, database functions, workflow rules and tests. It also did the debugging, most of the hosted setup and the documentation drafts. It checked the brief against the official challenge first.
-- **Video:** Claude Code wrote the narration script, recorded the running app with Playwright, and edited it with FFmpeg. **The narrator is a synthetic voice, not mine:** Piper text-to-speech, "Kristin" voice, run locally.
+- **Video:** the narration is my own recorded voice. Claude Code drafted the narration script, recorded the running app with Playwright, cleaned the audio and edited the video with FFmpeg. An earlier version used a synthetic voice (Piper) and was replaced.
 
 No AI model runs inside DealFlow. AI helped with development, verification, documentation and presentation, not with decisions the app makes.
 
@@ -53,4 +53,4 @@ The architecture was developed with ChatGPT. I asked for the design, chose the d
 
 - Claude Code: [docs/AI_HISTORY.md](docs/AI_HISTORY.md), with private details removed as listed at the top of the file. It was exported on Dec 25 at 8:01 PM, so it does not cover the video or later edits.
 - ChatGPT: [design, planning, project review and thumbnail](https://chatgpt.com/share/6b3094ce-9850-83e9-840b-a1a1fba4bf75)
-- Video: https://youtu.be/w-0XKmUnGdE
+- Video: https://youtu.be/1Hpcn6H-i0I
